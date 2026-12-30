@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LexVigil — Co-Piloto Tático Jurídico e Contratos IA para Chrome</title>
+  <meta name="description" content="Detecte contradições em reuniões e audiências ao vivo, gere Redlines de contratos em 1 clique e baixe Atas Blindadas em Markdown. 100% Local-First BYOK.">
+  <style>
+    :root {
+      --bg: #0A0D12;
+      --surface: #131822;
+      --surface-2: #182030;
+      --border: #232D42;
+      --gold: #D4AF37;
+      --gold-hi: #F3D372;
+      --gold-soft: rgba(212, 175, 55, 0.14);
+      --crimson: #EF4444;
+      --amber: #F59E0B;
+      --emerald: #10B981;
+      --text: #F1F5F9;
+      --muted: #94A3B8;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: radial-gradient(circle at 50% 0%, rgba(212,175,55,0.11), transparent 48%), var(--bg);
+      color: var(--text);
+      font-family: 'Inter', 'Segoe UI', -apple-system, BlinkMacSystemFont, sans-serif;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: var(--gold-hi); text-decoration: none; }
+    .container { max-width: 1140px; margin: 0 auto; padding: 0 24px; }
+
+    /* Navbar */
+    nav {
+      position: sticky; top: 0; z-index: 50;
+      backdrop-filter: blur(12px);
+      background: rgba(10, 13, 18, 0.85);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-inner {
+      display: flex; align-items: center; justify-content: space-between;
+      height: 68px; gap: 16px;
+    }
+    .brand { display: flex; align-items: center; gap: 10px; font-weight: 800; letter-spacing: 0.1em; font-size: 16px; color: var(--text); }
+    .shield-icon {
+      width: 34px; height: 34px; border-radius: 9px;
+      background: linear-gradient(145deg, #1B2334, #0A0D12);
+      border: 1px solid var(--gold);
+      display: grid; place-items: center; color: var(--gold-hi); font-size: 18px;
+    }
+    .nav-links { display: flex; align-items: center; gap: 22px; font-size: 14px; color: var(--muted); }
+    .nav-links a { color: var(--muted); font-weight: 600; transition: color 0.15s; }
+    .nav-links a:hover { color: var(--text); }
+    .lang-group { display: inline-flex; border: 1px solid var(--border); border-radius: 7px; overflow: hidden; }
+    .lang-group button {
+      background: transparent; border: none; color: var(--muted);
+      padding: 5px 9px; font-size: 11.5px; font-weight: 700; cursor: pointer;
+    }
+    .lang-group button.active { background: var(--gold-soft); color: var(--gold-hi); }
+
+    /* Hero */
+    .hero { padding: 76px 0 60px; display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 44px; align-items: center; }
+    @media (max-width: 920px) { .hero { grid-template-columns: 1fr; padding: 48px 0; } .nav-links { display: none; } }
+    .eyebrow {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 6px 12px; border-radius: 999px;
+      background: var(--gold-soft); border: 1px solid rgba(212,175,55,0.4);
+      color: var(--gold-hi); font-size: 12px; font-weight: 700; letter-spacing: 0.05em; text-transform: uppercase;
+      margin-bottom: 18px;
+    }
+    h1 { font-size: clamp(32px, 4.3vw, 50px); line-height: 1.13; font-weight: 800; margin-bottom: 18px; }
+    .gold-span { color: var(--gold-hi); }
+    .hero-sub { font-size: 17px; color: var(--muted); margin-bottom: 28px; max-width: 560px; }
+    .cta-row { display: flex; flex-wrap: wrap; gap: 14px; align-items: center; margin-bottom: 22px; }
+    .btn-primary {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      padding: 14px 24px; border-radius: 9px;
+      background: linear-gradient(180deg, #ECC954 0%, #BD9724 100%);
+      color: #0A0D12; font-weight: 800; font-size: 15px; border: 1px solid var(--gold);
+      box-shadow: 0 10px 28px rgba(212,175,55,0.22); transition: transform 0.15s, filter 0.15s;
+    }
+    .btn-primary:hover { filter: brightness(1.06); transform: translateY(-1px); color: #0A0D12; }
+    .btn-outline {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      padding: 14px 20px; border-radius: 9px;
+      background: var(--surface); border: 1px solid var(--border);
+      color: var(--text); font-weight: 700; font-size: 14.5px; transition: border-color 0.15s;
+    }
+    .btn-outline:hover { border-color: var(--gold); color: var(--gold-hi); }
+    .trust-micro { font-size: 12.5px; color: var(--muted); display: flex; flex-wrap: wrap; gap: 16px; }
+    .trust-micro span { display: inline-flex; align-items: center; gap: 5px; }
+
+    /* Mockup Cockpit Preview */
+    .cockpit-preview {
+      background: var(--surface); border: 1px solid rgba(212,175,55,0.38);
+      border-radius: 14px; padding: 16px;
+      box-shadow: 0 24px 60px rgba(0,0,0,0.65);
+      display: flex; flex-direction: column; gap: 11px;
+    }
+    .cp-head { display: flex; justify-content: space-between; align-items: center; padding-bottom: 10px; border-bottom: 1px solid var(--border); }
+    .cp-badge { font-family: monospace; font-size: 11px; font-weight: 700; padding: 3px 8px; border-radius: 99px; background: rgba(16,185,129,0.16); color: var(--emerald); border: 1px solid rgba(16,185,129,0.4); }
+    .cp-caption {
+      background: #0D121B; border: 1px solid var(--border); border-left: 3px solid var(--gold);
+      border-radius: 7px; padding: 9px 11px; font-size: 12px;
+    }
+    .cp-caption small { color: var(--gold-hi); font-weight: 800; font-size: 10px; letter-spacing: 0.06em; display: block; margin-bottom: 3px; }
+    .cp-card {
+      background: var(--surface-2); border: 1px solid var(--border);
+      border-radius: 9px; padding: 12px; font-size: 12.5px; display: flex; flex-direction: column; gap: 7px;
+    }
+    .cp-card.crimson { border-left: 3.5px solid var(--crimson); }
+    .cp-card.amber { border-left: 3.5px solid var(--amber); }
+    .tag { display: inline-block; font-size: 10px; font-weight: 800; padding: 2px 6px; border-radius: 4px; width: fit-content; }
+    .tag.crimson { background: rgba(239,68,68,0.16); color: #FCA5A5; }
+    .tag.amber { background: rgba(245,158,11,0.16); color: #FCD34D; }
+    .cp-move { background: rgba(212,175,55,0.09); border: 1px solid rgba(212,175,55,0.35); border-radius: 6px; padding: 8px 10px; font-size: 11.5px; color: var(--text); }
+    .cp-move strong { color: var(--gold-hi); display: block; font-size: 10px; margin-bottom: 2px; }
+
+    /* Features */
+    .section { padding: 68px 0; border-top: 1px solid var(--border); }
+    .section-title { text-align: center; font-size: 30px; font-weight: 800; margin-bottom: 12px; }
+    .section-sub { text-align: center; color: var(--muted); max-width: 660px; margin: 0 auto 42px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 20px; }
+    .feat-card {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 12px; padding: 24px; transition: border-color 0.2s;
+    }
+    .feat-card:hover { border-color: rgba(212,175,55,0.45); }
+    .feat-icon { font-size: 24px; margin-bottom: 12px; }
+    .feat-card h3 { font-size: 17px; margin-bottom: 8px; color: var(--text); }
+    .feat-card p { font-size: 14px; color: var(--muted); }
+
+    /* Pricing */
+    .pricing-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(295px, 1fr)); gap: 22px; align-items: stretch; }
+    .price-card {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 14px; padding: 28px; display: flex; flex-direction: column; justify-content: space-between; gap: 20px;
+    }
+    .price-card.featured {
+      border-color: var(--gold);
+      background: linear-gradient(170deg, #192133 0%, #121722 100%);
+      box-shadow: 0 16px 44px rgba(212,175,55,0.14);
+    }
+    .price-tag { font-size: 38px; font-weight: 800; color: var(--text); margin: 10px 0 4px; }
+    .price-tag span { font-size: 15px; font-weight: 500; color: var(--muted); }
+    .price-list { list-style: none; display: flex; flex-direction: column; gap: 9px; font-size: 14px; color: #CBD5E1; margin-top: 14px; }
+    .price-list li::before { content: "✓ "; color: var(--emerald); font-weight: 800; }
+
+    /* Footer */
+    footer { padding: 40px 0; border-top: 1px solid var(--border); color: var(--muted); font-size: 13px; text-align: center; }
+    .footer-links { display: flex; justify-content: center; gap: 22px; margin-bottom: 12px; flex-wrap: wrap; }
+  </style>
+</head>
+<body>
+  <nav>
+    <div class="container nav-inner">
+      <div class="brand">
+        <div class="shield-icon">⚖</div>
+        <span>LEXVIGIL</span>
+      </div>
+      <div class="nav-links">
+        <a href="#features" data-i18n="navFeatures">Recursos</a>
+        <a href="#pricing" data-i18n="navPricing">Planos</a>
+        <a href="sandbox-contract.html" target="_blank">Contrato Sandbox</a>
+        <a href="privacy.html" data-i18n="navPrivacy">Privacidade BYOK</a>
+      </div>
+      <div class="lang-group">
+        <button type="button" class="active" data-lang="pt">PT</button>
+        <button type="button" data-lang="en">EN</button>
+        <button type="button" data-lang="es">ES</button>
+      </div>
+    </div>
+  </nav>
+
+  <main class="container">
+    <section class="hero">
+      <div>
+        <div class="eyebrow" data-i18n="eyebrow">Extensão Chrome • 100% Local-First BYOK</div>
+        <h1 data-i18n="heroTitle">Capture Contradições Ao Vivo e Gere <span class="gold-span">Redlines Cirúrgicos</span> em 1 Clique.</h1>
+        <p class="hero-sub" data-i18n="heroSub">
+          O co-piloto tático no Painel Lateral do Chrome para advogados, departamentos jurídicos, M&amp;A e executivos B2B. Cruza o que a outra parte fala na reunião com o contrato escrito — sem mutar seu áudio e sem servidores intermediários.
+        </p>
+        <div class="cta-row">
+          <a href="#pricing" class="btn-primary" data-i18n="ctaPrimary">Começar Grátis / Ver Licenças Pro</a>
+          <a href="sandbox-contract.html" target="_blank" class="btn-outline" data-i18n="ctaSandbox">Abrir Contrato de Teste ↗</a>
+        </div>
+        <div class="trust-micro">
+          <span data-i18n="trust1">🛡 Zero Servidor Intermediário (Chave Gemini Própria)</span>
+          <span data-i18n="trust2">⚡ 5 Lentes Jurídicas (incl. Civil Law BR/EU)</span>
+        </div>
+      </div>
+
+      <div class="cockpit-preview" aria-label="LexVigil Cockpit Preview">
+        <div class="cp-head">
+          <strong style="letter-spacing:0.09em;font-size:13px;">⚖ LEXVIGIL COCKPIT</strong>
+          <span class="cp-badge">SCORE DE RISCO: 82/100</span>
+        </div>
+        <div class="cp-caption">
+          <small>LEGENDA BILÍNGUE AO VIVO • EN → PT-BR</small>
+          <div style="color:#94A3B8;font-style:italic;">"Our standard paper already gives you a 12-month mutual cap..."</div>
+          <div style="color:#F1F5F9;font-weight:600;margin-top:2px;">"Nosso contrato padrão já traz teto mútuo de 12 meses..."</div>
+        </div>
+        <div class="cp-card crimson">
+          <span class="tag crimson">🔴 CONTRADIÇÃO CRÍTICA • ESCUTA AO VIVO</span>
+          <strong>Fala na Reunião Contradiz Cláusula 9.1 da Minuta Escaneada</strong>
+          <span style="color:#94A3B8;">A Cláusula 9.1 limita o fornecedor a apenas 3 meses de mensalidades.</span>
+          <div class="cp-move">
+            <strong>PERGUNTA CIRÚRGICA IMEDIATA</strong>
+            "Estou com a Cláusula 9.1 aberta aqui e ela trava vocês em 3 meses. Confirmam em ata a alteração hoje para teto mútuo de 12 meses?"
+          </div>
+        </div>
+        <div class="cp-card amber">
+          <span class="tag amber">🟠 CLÁUSULA TÓXICA • REDLINE PRONTO</span>
+          <strong>Cláusula 4.3 — Licença Irrevogável para Treino de IA com Dados do Cliente</strong>
+          <div class="cp-move">
+            <strong>REDAÇÃO SUBSTITUTIVA (1-CLICK COPY)</strong>
+            "4.3 Isolamento de Dados. É expressamente vedado utilizar Dados Confidenciais do Cliente para treinar ou calibrar modelos externos."
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="features" class="section">
+      <h2 class="section-title" data-i18n="featHeading">Dois Motores Adversariais no Mesmo Painel</h2>
+      <p class="section-sub" data-i18n="featSub">Projetado para audiências judiciais, calls de M&amp;A em inglês/português e revisão expressa de minutas complexas.</p>
+      <div class="grid-3">
+        <div class="feat-card">
+          <div class="feat-icon">🎙️</div>
+          <h3 data-i18n="f1Title">Escuta Adversária + Legenda Bilíngue</h3>
+          <p data-i18n="f1Desc">Funciona no Google Meet, Zoom Web, Teams e audiências no YouTube sem mutar seus alto-falantes. Detecta contradições cronológicas e entrega a pergunta cirúrgica a cada 10 segundos.</p>
+        </div>
+        <div class="feat-card">
+          <div class="feat-icon">📄</div>
+          <h3 data-i18n="f2Title">Scanner Redline em 1 Clique</h3>
+          <p data-i18n="f2Desc">Audite contratos abertos na aba ou textos colados de PDFs/Word. Receba Score de Risco (0–100), fundamentação sob Civil Law BR/EU ou SaaS B2B e cláusula substitutiva pronta para copiar.</p>
+        </div>
+        <div class="feat-card">
+          <div class="feat-icon">🔒</div>
+          <h3 data-i18n="f3Title">Arquitetura Blindada Zero-Servidor</h3>
+          <p data-i18n="f3Desc">Sigilo profissional preservado: seus áudios e contratos vão direto do seu Chrome para a API oficial do Google Gemini com sua própria chave (BYOK). Nenhum dado passa por servidores nossos.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="pricing" class="section">
+      <h2 class="section-title" data-i18n="priceHeading">Licenciamento Simples e Transparente</h2>
+      <p class="section-sub" data-i18n="priceSub">Zero mensalidade oculta de infraestrutura IA: conecte sua chave gratuita ou corporativa do Google AI Studio.</p>
+      <div class="pricing-grid">
+        <div class="price-card">
+          <div>
+            <span class="tag amber">FREEMIUM</span>
+            <h3 style="margin-top:8px;">Free Trial</h3>
+            <div class="price-tag">US$ 0 <span>/ teste</span></div>
+            <ul class="price-list">
+              <li>5 minutos de Escuta Adversária Ao Vivo</li>
+              <li>3 Auditorias Completas de Contratos (Redlines)</li>
+              <li>5 Lentes Jurídicas + Interface PT / EN / ES</li>
+              <li>Exportação de Ata Blindada em Markdown (.md)</li>
+            </ul>
+          </div>
+          <a href="sandbox-contract.html" class="btn-outline">Testar no Chrome</a>
+        </div>
+
+        <div class="price-card featured" id="pricing-solo">
+          <div>
+            <span class="tag crimson" style="background:var(--gold-soft);color:var(--gold-hi);">MAIS ESCOLHIDO</span>
+            <h3 style="margin-top:8px;">LexVigil Pro Solo</h3>
+            <div class="price-tag">US$ 29 <span>/ lançamento</span></div>
+            <ul class="price-list">
+              <li>Escuta Ao Vivo e Legenda Bilíngue Ilimitadas</li>
+              <li>Auditorias de Contratos e Redlines Ilimitados</li>
+              <li>Cruzamento Fala da Reunião × Minuta Escrita</li>
+              <li>Síntese Executiva IA + Ata Blindada (.md)</li>
+              <li>Ativação em até 3 dispositivos pessoais</li>
+            </ul>
+          </div>
+          <a href="mailto:fjsfernandes7@gmail.com?subject=Licenca%20LexVigil%20Pro%20Solo%20(US$%2029)" class="btn-primary" id="btnCheckoutSolo">Adquirir Pro Solo — US$ 29 ↗</a>
+        </div>
+
+        <div class="price-card" id="pricing-team">
+          <div>
+            <span class="tag" style="background:rgba(16,185,129,0.15);color:var(--emerald);">ESCRITÓRIOS &amp; EQUIPES</span>
+            <h3 style="margin-top:8px;">Team Pack (5 Chaves)</h3>
+            <div class="price-tag">US$ 99 <span>/ pacote 5 seats</span></div>
+            <ul class="price-list">
+              <li>5 Chaves Pro Independentes para Sócios/Equipe</li>
+              <li>Todas as 5 Lentes (Civil Law BR/EU, Contencioso, M&amp;A, SaaS, LGPD)</li>
+              <li>100% BYOK Local-First para Compliance de Escritórios</li>
+              <li>Suporte Prioritário e Atualizações v1.x</li>
+            </ul>
+          </div>
+          <a href="mailto:fjsfernandes7@gmail.com?subject=Licenca%20LexVigil%20Team%20Pack%205%20Chaves%20(US$%2099)" class="btn-outline" id="btnCheckoutTeam">Adquirir Team Pack — US$ 99 ↗</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <div class="footer-links">
+        <a href="privacy.html">Política de Privacidade (Privacy Policy)</a>
+        <a href="sandbox-contract.html">Contrato Sandbox para Teste</a>
+        <a href="mailto:fjsfernandes7@gmail.com">Suporte Comercial</a>
+      </div>
+      <p>© 2026 LexVigil — Tactical Legal &amp; Deal Co-Pilot. Ferramenta analítica de apoio tático por IA; não substitui consultoria jurídica formal.</p>
+    </div>
+  </footer>
+
+  <script>
+    const COPY = {
+      pt: {
+        navFeatures: 'Recursos', navPricing: 'Planos', navPrivacy: 'Privacidade BYOK',
+        eyebrow: 'Extensão Chrome • 100% Local-First BYOK',
+        heroTitle: 'Capture Contradições Ao Vivo e Gere <span class="gold-span">Redlines Cirúrgicos</span> em 1 Clique.',
+        heroSub: 'O co-piloto tático no Painel Lateral do Chrome para advogados, departamentos jurídicos, M&A e executivos B2B. Cruza o que a outra parte fala na reunião com o contrato escrito — sem mutar seu áudio e sem servidores intermediários.',
+        ctaPrimary: 'Começar Grátis / Ver Licenças Pro', ctaSandbox: 'Abrir Contrato de Teste ↗',
+        trust1: '🛡 Zero Servidor Intermediário (Chave Gemini Própria)', trust2: '⚡ 5 Lentes Jurídicas (incl. Civil Law BR/EU)',
+        featHeading: 'Dois Motores Adversariais no Mesmo Painel',
+        featSub: 'Projetado para audiências judiciais, calls de M&A em inglês/português e revisão expressa de minutas complexas.',
+        f1Title: 'Escuta Adversária + Legenda Bilíngue', f1Desc: 'Funciona no Google Meet, Zoom Web, Teams e audiências no YouTube sem mutar seus alto-falantes. Detecta contradições cronológicas e entrega a pergunta cirúrgica a cada 10 segundos.',
+        f2Title: 'Scanner Redline em 1 Clique', f2Desc: 'Audite contratos abertos na aba ou textos colados de PDFs/Word. Receba Score de Risco (0–100), fundamentação sob Civil Law BR/EU ou SaaS B2B e cláusula substitutiva pronta para copiar.',
+        f3Title: 'Arquitetura Blindada Zero-Servidor', f3Desc: 'Sigilo profissional preservado: seus áudios e contratos vão direto do seu Chrome para a API oficial do Google Gemini com sua própria chave (BYOK). Nenhum dado passa por servidores nossos.',
+        priceHeading: 'Licenciamento Simples e Transparente', priceSub: 'Zero mensalidade oculta de infraestrutura IA: conecte sua chave gratuita ou corporativa do Google AI Studio.'
+      },
+      en: {
+        navFeatures: 'Features', navPricing: 'Pricing', navPrivacy: 'BYOK Privacy',
+        eyebrow: 'Chrome Extension • 100% Local-First BYOK',
+        heroTitle: 'Catch Live Call Contradictions & Generate <span class="gold-span">Surgical Redlines</span> in 1 Click.',
+        heroSub: 'The Side Panel tactical co-pilot for commercial lawyers, in-house counsel, M&A dealmakers, and founders. Cross-checks spoken call promises against written contracts — without muting tab audio or routing data through intermediary servers.',
+        ctaPrimary: 'Start Free / View Pro Licenses', ctaSandbox: 'Open Test Contract Sandbox ↗',
+        trust1: '🛡 Zero Intermediary Servers (Bring Your Own Gemini Key)', trust2: '⚡ 5 Legal Lenses (SaaS, M&A, Litigation, Civil Law, Privacy)',
+        featHeading: 'Two Adversarial Engines in One Tactical Cockpit',
+        featSub: 'Engineered for high-stakes negotiations, bilingual hearings, and rapid contract redlining.',
+        f1Title: 'Live Contradiction Radar + Bilingual Captions', f1Desc: 'Works on Google Meet, Zoom Web, Microsoft Teams, and recorded hearings without muting your speakers. Surfaces contradictions and surgical follow-up questions every 10 seconds.',
+        f2Title: '1-Click Tab Contract Redline Auditor', f2Desc: 'Scan open web agreements or paste PDF/Word clauses. Get an instant 0–100 Risk Score, exposure breakdown, and formal replacement Redline wording ready to copy.',
+        f3Title: 'Zero-Server BYOK Confidentiality', f3Desc: 'Client confidentiality intact: audio segments and contracts travel directly from your Chrome browser to Google Gemini via HTTPS using your own API key.',
+        priceHeading: 'Transparent Commercial Licensing', priceSub: 'Zero recurring AI markup: connect your own free or enterprise Google AI Studio key.'
+      },
+      es: {
+        navFeatures: 'Funciones', navPricing: 'Planes', navPrivacy: 'Privacidad BYOK',
+        eyebrow: 'Extensión Chrome • 100% Local-First BYOK',
+        heroTitle: 'Detecte Contradicciones en Vivo y Genere <span class="gold-span">Redlines Quirúrgicos</span> en 1 Clic.',
+        heroSub: 'El copiloto táctico en el Panel Lateral de Chrome para abogados, asesores legales, M&A y ejecutivos B2B. Cruza promesas verbales en reuniones contra el contrato escrito sin servidores intermediarios.',
+        ctaPrimary: 'Empezar Gratis / Licencias Pro', ctaSandbox: 'Abrir Contrato de Prueba ↗',
+        trust1: '🛡 Cero Servidores Intermediarios (Clave Gemini Propia)', trust2: '⚡ 5 Lentes Legales (incl. Civil Law BR/EU)',
+        featHeading: 'Dos Motores Adversariales en un Mismo Panel',
+        featSub: 'Diseñado para audiencias judiciales, llamadas internacionales y auditoría rápida de contratos.',
+        f1Title: 'Escucha Adversarial + Subtítulo Bilingüe', f1Desc: 'Funciona en Google Meet, Zoom Web, Teams y YouTube sin silenciar sus altavoces. Detecta contradicciones y sugiere preguntas quirúrgicas cada 10 segundos.',
+        f2Title: 'Auditoría Redline en 1 Clic', f2Desc: 'Audite contratos abiertos en su pestaña o texto pegado. Obtenga Puntaje de Riesgo (0–100) y cláusulas sustitutivas listas para copiar.',
+        f3Title: 'Privacidad Blindada Cero-Servidor', f3Desc: 'Sus audios y contratos viajan directamente desde Chrome hacia Google Gemini vía HTTPS con su propia clave API.',
+        priceHeading: 'Licenciamiento Simple y Transparente', priceSub: 'Sin costos ocultos de servidor: conecte su clave de Google AI Studio.'
+      }
+    };
+    document.querySelectorAll('.lang-group button').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const lang = btn.dataset.lang;
+        document.querySelectorAll('.lang-group button').forEach((b) => b.classList.toggle('active', b === btn));
+        const dict = COPY[lang] || COPY.pt;
+        document.querySelectorAll('[data-i18n]').forEach((el) => {
+          const k = el.getAttribute('data-i18n');
+          if (dict[k]) el.innerHTML = dict[k];
+        });
+      });
+    });
+  </script>
+</body>
+</html>
