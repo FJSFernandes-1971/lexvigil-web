@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>LexVigil — Co-Piloto Tático Jurídico e Contratos IA para Chrome</title>
-  <meta name="description" content="Detecte contradições em reuniões e audiências ao vivo, gere Redlines de contratos em 1 clique e baixe Atas Blindadas em Markdown. 100% Local-First BYOK.">
+  <title>LexVigil — Co-Piloto Tático Jurídico e Contratos IA (Chrome PC + Android)</title>
+  <meta name="description" content="Detecte contradições em reuniões e audiências ao vivo, fotografe contratos ou audite abas para gerar Redlines em 1 clique. 1 Chave = Chrome PC + App Android. 100% BYOK.">
   <style>
     :root {
       --bg: #0A0D12;
@@ -29,13 +29,12 @@
       -webkit-font-smoothing: antialiased;
     }
     a { color: var(--gold-hi); text-decoration: none; }
-    .container { max-width: 1140px; margin: 0 auto; padding: 0 24px; }
+    .container { max-width: 1180px; margin: 0 auto; padding: 0 22px; }
 
-    /* Navbar */
     nav {
       position: sticky; top: 0; z-index: 50;
       backdrop-filter: blur(12px);
-      background: rgba(10, 13, 18, 0.85);
+      background: rgba(10, 13, 18, 0.86);
       border-bottom: 1px solid var(--border);
     }
     .nav-inner {
@@ -59,39 +58,38 @@
     }
     .lang-group button.active { background: var(--gold-soft); color: var(--gold-hi); }
 
-    /* Hero */
-    .hero { padding: 76px 0 60px; display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 44px; align-items: center; }
-    @media (max-width: 920px) { .hero { grid-template-columns: 1fr; padding: 48px 0; } .nav-links { display: none; } }
+    .hero { padding: 72px 0 56px; display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 42px; align-items: center; }
+    @media (max-width: 940px) { .hero { grid-template-columns: 1fr; padding: 44px 0; } .nav-links { display: none; } }
     .eyebrow {
       display: inline-flex; align-items: center; gap: 8px;
-      padding: 6px 12px; border-radius: 999px;
-      background: var(--gold-soft); border: 1px solid rgba(212,175,55,0.4);
-      color: var(--gold-hi); font-size: 12px; font-weight: 700; letter-spacing: 0.05em; text-transform: uppercase;
+      padding: 6px 13px; border-radius: 999px;
+      background: var(--gold-soft); border: 1px solid rgba(212,175,55,0.42);
+      color: var(--gold-hi); font-size: 12px; font-weight: 800; letter-spacing: 0.05em; text-transform: uppercase;
       margin-bottom: 18px;
     }
-    h1 { font-size: clamp(32px, 4.3vw, 50px); line-height: 1.13; font-weight: 800; margin-bottom: 18px; }
+    h1 { font-size: clamp(31px, 4.1vw, 48px); line-height: 1.13; font-weight: 800; margin-bottom: 18px; }
     .gold-span { color: var(--gold-hi); }
-    .hero-sub { font-size: 17px; color: var(--muted); margin-bottom: 28px; max-width: 560px; }
-    .cta-row { display: flex; flex-wrap: wrap; gap: 14px; align-items: center; margin-bottom: 22px; }
+    .hero-sub { font-size: 16.5px; color: var(--muted); margin-bottom: 26px; max-width: 570px; }
+    .cta-row { display: flex; flex-wrap: wrap; gap: 13px; align-items: center; margin-bottom: 22px; }
     .btn-primary {
       display: inline-flex; align-items: center; justify-content: center; gap: 8px;
-      padding: 14px 24px; border-radius: 9px;
+      padding: 13px 22px; border-radius: 9px;
       background: linear-gradient(180deg, #ECC954 0%, #BD9724 100%);
-      color: #0A0D12; font-weight: 800; font-size: 15px; border: 1px solid var(--gold);
+      color: #0A0D12; font-weight: 800; font-size: 14.5px; border: 1px solid var(--gold);
       box-shadow: 0 10px 28px rgba(212,175,55,0.22); transition: transform 0.15s, filter 0.15s;
+      text-align: center;
     }
     .btn-primary:hover { filter: brightness(1.06); transform: translateY(-1px); color: #0A0D12; }
     .btn-outline {
       display: inline-flex; align-items: center; justify-content: center; gap: 8px;
-      padding: 14px 20px; border-radius: 9px;
+      padding: 13px 18px; border-radius: 9px;
       background: var(--surface); border: 1px solid var(--border);
-      color: var(--text); font-weight: 700; font-size: 14.5px; transition: border-color 0.15s;
+      color: var(--text); font-weight: 700; font-size: 14px; transition: border-color 0.15s;
+      text-align: center;
     }
     .btn-outline:hover { border-color: var(--gold); color: var(--gold-hi); }
     .trust-micro { font-size: 12.5px; color: var(--muted); display: flex; flex-wrap: wrap; gap: 16px; }
-    .trust-micro span { display: inline-flex; align-items: center; gap: 5px; }
 
-    /* Mockup Cockpit Preview */
     .cockpit-preview {
       background: var(--surface); border: 1px solid rgba(212,175,55,0.38);
       border-radius: 14px; padding: 16px;
@@ -111,16 +109,17 @@
     }
     .cp-card.crimson { border-left: 3.5px solid var(--crimson); }
     .cp-card.amber { border-left: 3.5px solid var(--amber); }
-    .tag { display: inline-block; font-size: 10px; font-weight: 800; padding: 2px 6px; border-radius: 4px; width: fit-content; }
+    .tag { display: inline-block; font-size: 10px; font-weight: 800; padding: 3px 7px; border-radius: 4px; width: fit-content; letter-spacing: 0.04em; }
     .tag.crimson { background: rgba(239,68,68,0.16); color: #FCA5A5; }
     .tag.amber { background: rgba(245,158,11,0.16); color: #FCD34D; }
+    .tag.emerald { background: rgba(16,185,129,0.16); color: var(--emerald); }
+    .tag.gold { background: var(--gold-soft); color: var(--gold-hi); border: 1px solid rgba(212,175,55,0.4); }
     .cp-move { background: rgba(212,175,55,0.09); border: 1px solid rgba(212,175,55,0.35); border-radius: 6px; padding: 8px 10px; font-size: 11.5px; color: var(--text); }
     .cp-move strong { color: var(--gold-hi); display: block; font-size: 10px; margin-bottom: 2px; }
 
-    /* Features */
-    .section { padding: 68px 0; border-top: 1px solid var(--border); }
-    .section-title { text-align: center; font-size: 30px; font-weight: 800; margin-bottom: 12px; }
-    .section-sub { text-align: center; color: var(--muted); max-width: 660px; margin: 0 auto 42px; }
+    .section { padding: 66px 0; border-top: 1px solid var(--border); }
+    .section-title { text-align: center; font-size: 30px; font-weight: 800; margin-bottom: 10px; }
+    .section-sub { text-align: center; color: var(--muted); max-width: 680px; margin: 0 auto 40px; }
     .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 20px; }
     .feat-card {
       background: var(--surface); border: 1px solid var(--border);
@@ -131,23 +130,41 @@
     .feat-card h3 { font-size: 17px; margin-bottom: 8px; color: var(--text); }
     .feat-card p { font-size: 14px; color: var(--muted); }
 
-    /* Pricing */
-    .pricing-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(295px, 1fr)); gap: 22px; align-items: stretch; }
+    /* 4-Tier Anchored Pricing Matrix */
+    .pricing-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+      align-items: stretch;
+    }
+    @media (max-width: 1080px) { .pricing-grid { grid-template-columns: repeat(2, 1fr); } }
+    @media (max-width: 620px) { .pricing-grid { grid-template-columns: 1fr; } }
+
     .price-card {
       background: var(--surface); border: 1px solid var(--border);
-      border-radius: 14px; padding: 28px; display: flex; flex-direction: column; justify-content: space-between; gap: 20px;
+      border-radius: 14px; padding: 24px 20px;
+      display: flex; flex-direction: column; justify-content: space-between; gap: 18px;
+      position: relative;
     }
     .price-card.featured {
-      border-color: var(--gold);
-      background: linear-gradient(170deg, #192133 0%, #121722 100%);
-      box-shadow: 0 16px 44px rgba(212,175,55,0.14);
+      border: 2px solid var(--gold);
+      background: linear-gradient(170deg, #1B2336 0%, #121722 100%);
+      box-shadow: 0 18px 46px rgba(212,175,55,0.18);
+      transform: translateY(-4px);
     }
-    .price-tag { font-size: 38px; font-weight: 800; color: var(--text); margin: 10px 0 4px; }
-    .price-tag span { font-size: 15px; font-weight: 500; color: var(--muted); }
-    .price-list { list-style: none; display: flex; flex-direction: column; gap: 9px; font-size: 14px; color: #CBD5E1; margin-top: 14px; }
+    .ribbon {
+      position: absolute; top: -12px; right: 16px;
+      background: linear-gradient(90deg, #ECC954, #C69F26);
+      color: #0A0D12; font-size: 10.5px; font-weight: 900;
+      padding: 3px 10px; border-radius: 99px; letter-spacing: 0.05em;
+    }
+    .strike-anchor { font-size: 13px; color: var(--muted); text-decoration: line-through; display: block; margin-top: 8px; }
+    .price-tag { font-size: 36px; font-weight: 800; color: var(--text); margin: 4px 0 2px; line-height: 1.1; }
+    .price-tag span { font-size: 13.5px; font-weight: 500; color: var(--muted); }
+    .price-note { font-size: 12px; color: var(--gold-hi); font-weight: 600; }
+    .price-list { list-style: none; display: flex; flex-direction: column; gap: 8px; font-size: 13.2px; color: #CBD5E1; margin-top: 14px; }
     .price-list li::before { content: "✓ "; color: var(--emerald); font-weight: 800; }
 
-    /* Footer */
     footer { padding: 40px 0; border-top: 1px solid var(--border); color: var(--muted); font-size: 13px; text-align: center; }
     .footer-links { display: flex; justify-content: center; gap: 22px; margin-bottom: 12px; flex-wrap: wrap; }
   </style>
@@ -161,7 +178,7 @@
       </div>
       <div class="nav-links">
         <a href="#features" data-i18n="navFeatures">Recursos</a>
-        <a href="#pricing" data-i18n="navPricing">Planos</a>
+        <a href="#pricing" data-i18n="navPricing">Planos &amp; Licenças</a>
         <a href="sandbox-contract.html" target="_blank">Contrato Sandbox</a>
         <a href="privacy.html" data-i18n="navPrivacy">Privacidade BYOK</a>
       </div>
@@ -176,25 +193,25 @@
   <main class="container">
     <section class="hero">
       <div>
-        <div class="eyebrow" data-i18n="eyebrow">Extensão Chrome • 100% Local-First BYOK</div>
-        <h1 data-i18n="heroTitle">Capture Contradições Ao Vivo e Gere <span class="gold-span">Redlines Cirúrgicos</span> em 1 Clique.</h1>
+        <div class="eyebrow" data-i18n="eyebrow">1 Chave = Extensão Chrome PC + App Android • 100% BYOK</div>
+        <h1 data-i18n="heroTitle">Capture Contradições Ao Vivo e Gere <span class="gold-span">Redlines Cirúrgicos</span> no PC e no Celular.</h1>
         <p class="hero-sub" data-i18n="heroSub">
-          O co-piloto tático no Painel Lateral do Chrome para advogados, departamentos jurídicos, M&amp;A e executivos B2B. Cruza o que a outra parte fala na reunião com o contrato escrito — sem mutar seu áudio e sem servidores intermediários.
+          O co-piloto tático para advogados, departamentos jurídicos, M&amp;A e executivos B2B. Monitore calls no Chrome ou reuniões presenciais no Android, fotografe contratos de papel e gere cláusulas substitutivas na hora — com zero servidores intermediários.
         </p>
         <div class="cta-row">
-          <a href="#pricing" class="btn-primary" data-i18n="ctaPrimary">Começar Grátis / Ver Licenças Pro</a>
-          <a href="sandbox-contract.html" target="_blank" class="btn-outline" data-i18n="ctaSandbox">Abrir Contrato de Teste ↗</a>
+          <a href="#pricing" class="btn-primary" data-i18n="ctaPrimary">Garantir Licença Fundador (US$ 49)</a>
+          <a href="sandbox-contract.html" target="_blank" class="btn-outline" data-i18n="ctaSandbox">Testar Contrato Sandbox ↗</a>
         </div>
         <div class="trust-micro">
           <span data-i18n="trust1">🛡 Zero Servidor Intermediário (Chave Gemini Própria)</span>
-          <span data-i18n="trust2">⚡ 5 Lentes Jurídicas (incl. Civil Law BR/EU)</span>
+          <span data-i18n="trust2">📱 Inclui Extensão Chrome + App Android (Google Play)</span>
         </div>
       </div>
 
       <div class="cockpit-preview" aria-label="LexVigil Cockpit Preview">
         <div class="cp-head">
-          <strong style="letter-spacing:0.09em;font-size:13px;">⚖ LEXVIGIL COCKPIT</strong>
-          <span class="cp-badge">SCORE DE RISCO: 82/100</span>
+          <strong style="letter-spacing:0.09em;font-size:13px;">⚖ LEXVIGIL (PC + ANDROID)</strong>
+          <span class="cp-badge">RISCO: 82/100</span>
         </div>
         <div class="cp-caption">
           <small>LEGENDA BILÍNGUE AO VIVO • EN → PT-BR</small>
@@ -202,19 +219,19 @@
           <div style="color:#F1F5F9;font-weight:600;margin-top:2px;">"Nosso contrato padrão já traz teto mútuo de 12 meses..."</div>
         </div>
         <div class="cp-card crimson">
-          <span class="tag crimson">🔴 CONTRADIÇÃO CRÍTICA • ESCUTA AO VIVO</span>
-          <strong>Fala na Reunião Contradiz Cláusula 9.1 da Minuta Escaneada</strong>
-          <span style="color:#94A3B8;">A Cláusula 9.1 limita o fornecedor a apenas 3 meses de mensalidades.</span>
+          <span class="tag crimson">🔴 CONTRADIÇÃO CRÍTICA • REUNIÃO AO VIVO</span>
+          <strong>Fala na Mesa Contradiz Cláusula 9.1 da Minuta Auditada</strong>
+          <span style="color:#94A3B8;">A Cláusula 9.1 limita o fornecedor a apenas 2–3 meses de mensalidades.</span>
           <div class="cp-move">
             <strong>PERGUNTA CIRÚRGICA IMEDIATA</strong>
             "Estou com a Cláusula 9.1 aberta aqui e ela trava vocês em 3 meses. Confirmam em ata a alteração hoje para teto mútuo de 12 meses?"
           </div>
         </div>
         <div class="cp-card amber">
-          <span class="tag amber">🟠 CLÁUSULA TÓXICA • REDLINE PRONTO</span>
+          <span class="tag amber">🟠 CLÁUSULA TÓXICA • REDLINE EM 1 TOQUE</span>
           <strong>Cláusula 4.3 — Licença Irrevogável para Treino de IA com Dados do Cliente</strong>
           <div class="cp-move">
-            <strong>REDAÇÃO SUBSTITUTIVA (1-CLICK COPY)</strong>
+            <strong>REDAÇÃO SUBSTITUTIVA PRONTA</strong>
             "4.3 Isolamento de Dados. É expressamente vedado utilizar Dados Confidenciais do Cliente para treinar ou calibrar modelos externos."
           </div>
         </div>
@@ -222,75 +239,104 @@
     </section>
 
     <section id="features" class="section">
-      <h2 class="section-title" data-i18n="featHeading">Dois Motores Adversariais no Mesmo Painel</h2>
-      <p class="section-sub" data-i18n="featSub">Projetado para audiências judiciais, calls de M&amp;A em inglês/português e revisão expressa de minutas complexas.</p>
+      <h2 class="section-title" data-i18n="featHeading">Blindagem Completa: Na Tela do Computador e na Mesa de Audiência</h2>
+      <p class="section-sub" data-i18n="featSub">Uma única licença ativa seu Cockpit Lateral no Google Chrome e seu App Nativo no Android.</p>
       <div class="grid-3">
         <div class="feat-card">
           <div class="feat-icon">🎙️</div>
-          <h3 data-i18n="f1Title">Escuta Adversária + Legenda Bilíngue</h3>
-          <p data-i18n="f1Desc">Funciona no Google Meet, Zoom Web, Teams e audiências no YouTube sem mutar seus alto-falantes. Detecta contradições cronológicas e entrega a pergunta cirúrgica a cada 10 segundos.</p>
+          <h3 data-i18n="f1Title">Escuta Online (Meet/Zoom) e Presencial (Microfone)</h3>
+          <p data-i18n="f1Desc">No PC, captura o áudio da aba sem mutar seus alto-falantes. No celular Android, ouve reuniões e audiências físicas na mesa com legenda bilíngue e pergunta cirúrgica a cada 10s.</p>
         </div>
         <div class="feat-card">
-          <div class="feat-icon">📄</div>
-          <h3 data-i18n="f2Title">Scanner Redline em 1 Clique</h3>
-          <p data-i18n="f2Desc">Audite contratos abertos na aba ou textos colados de PDFs/Word. Receba Score de Risco (0–100), fundamentação sob Civil Law BR/EU ou SaaS B2B e cláusula substitutiva pronta para copiar.</p>
+          <div class="feat-icon">📷</div>
+          <h3 data-i18n="f2Title">Auditoria de Abas Web, Fotos de Papel e PDFs</h3>
+          <p data-i18n="f2Desc">Audite contratos abertos no navegador, fotografe minutas impressas sobre a mesa ou abra PDFs do WhatsApp. Receba Score de Risco (0–100) e Redlines prontos para copiar.</p>
         </div>
         <div class="feat-card">
           <div class="feat-icon">🔒</div>
-          <h3 data-i18n="f3Title">Arquitetura Blindada Zero-Servidor</h3>
-          <p data-i18n="f3Desc">Sigilo profissional preservado: seus áudios e contratos vão direto do seu Chrome para a API oficial do Google Gemini com sua própria chave (BYOK). Nenhum dado passa por servidores nossos.</p>
+          <h3 data-i18n="f3Title">Sigilo Profissional BYOK Zero-Servidor</h3>
+          <p data-i18n="f3Desc">Seus áudios, fotos e contratos trafegam direto do seu dispositivo via HTTPS para a API oficial Google Gemini com sua própria chave. Zero custo oculto e sigilo absoluto.</p>
         </div>
       </div>
     </section>
 
     <section id="pricing" class="section">
-      <h2 class="section-title" data-i18n="priceHeading">Licenciamento Simples e Transparente</h2>
-      <p class="section-sub" data-i18n="priceSub">Zero mensalidade oculta de infraestrutura IA: conecte sua chave gratuita ou corporativa do Google AI Studio.</p>
+      <h2 class="section-title" data-i18n="priceHeading">Escolha Seu Plano Multiplataforma (Chrome + Android)</h2>
+      <p class="section-sub" data-i18n="priceSub">Zero mensalidade oculta de infraestrutura IA: conecte sua chave gratuita ou corporativa do Google AI Studio e destrave PC + Celular com a mesma chave.</p>
+
       <div class="pricing-grid">
+        <!-- TIER 1: FREE TRIAL -->
         <div class="price-card">
           <div>
             <span class="tag amber">FREEMIUM</span>
-            <h3 style="margin-top:8px;">Free Trial</h3>
+            <h3 style="margin-top:10px;">Free Trial</h3>
+            <span class="strike-anchor">&nbsp;</span>
             <div class="price-tag">US$ 0 <span>/ teste</span></div>
+            <div class="price-note" data-i18n="p0Note">Sem cartão de crédito</div>
             <ul class="price-list">
-              <li>5 minutos de Escuta Adversária Ao Vivo</li>
-              <li>3 Auditorias Completas de Contratos (Redlines)</li>
-              <li>5 Lentes Jurídicas + Interface PT / EN / ES</li>
-              <li>Exportação de Ata Blindada em Markdown (.md)</li>
+              <li data-i18n="p0_1">5 min de Escuta Adversária Ao Vivo</li>
+              <li data-i18n="p0_2">3 Auditorias Completas de Contratos</li>
+              <li data-i18n="p0_3">5 Lentes Jurídicas (incl. Civil Law BR/EU)</li>
+              <li data-i18n="p0_4">Download de Ata Blindada (.md)</li>
             </ul>
           </div>
-          <a href="sandbox-contract.html" class="btn-outline">Testar no Chrome</a>
+          <a href="https://play.google.com/store/apps/details?id=com.lexvigil.app" target="_blank" class="btn-outline" data-i18n="p0Btn">Baixar Grátis</a>
         </div>
 
-        <div class="price-card featured" id="pricing-solo">
+        <!-- TIER 2: MONTHLY ANCHOR ($19/mo = $228/yr) -->
+        <div class="price-card" id="pricing-monthly">
           <div>
-            <span class="tag crimson" style="background:var(--gold-soft);color:var(--gold-hi);">MAIS ESCOLHIDO</span>
-            <h3 style="margin-top:8px;">LexVigil Pro Solo</h3>
-            <div class="price-tag">US$ 29 <span>/ lançamento</span></div>
+            <span class="tag" style="background:#1E293B;color:#CBD5E1;">FLEXÍVEL MENSAL</span>
+            <h3 style="margin-top:10px;">Pro Solo Mensal</h3>
+            <span class="strike-anchor">US$ 228 / ano</span>
+            <div class="price-tag">US$ 19 <span>/ mês</span></div>
+            <div class="price-note" data-i18n="p1Note">Cancele quando quiser</div>
             <ul class="price-list">
-              <li>Escuta Ao Vivo e Legenda Bilíngue Ilimitadas</li>
-              <li>Auditorias de Contratos e Redlines Ilimitados</li>
-              <li>Cruzamento Fala da Reunião × Minuta Escrita</li>
-              <li>Síntese Executiva IA + Ata Blindada (.md)</li>
-              <li>Ativação em até 3 dispositivos pessoais</li>
+              <li data-i18n="p1_1">Escuta Ao Vivo + Legenda Bilíngue Ilimitadas</li>
+              <li data-i18n="p1_2">Scanner Web, Câmera e PDF Ilimitados</li>
+              <li data-i18n="p1_3">Extensão Chrome PC + App Android</li>
+              <li data-i18n="p1_4">Até 3 dispositivos simultâneos</li>
             </ul>
           </div>
-          <a href="mailto:fjsfernandes7@gmail.com?subject=Licenca%20LexVigil%20Pro%20Solo%20(US$%2029)" class="btn-primary" id="btnCheckoutSolo">Adquirir Pro Solo — US$ 29 ↗</a>
+          <a href="mailto:fjsfernandes7@gmail.com?subject=Assinatura%20LexVigil%20Pro%20Solo%20Mensal%20(US$%2019/mes)" class="btn-outline" id="btnCheckoutMonthly" data-i18n="p1Btn">Assinar US$ 19/mês ↗</a>
         </div>
 
+        <!-- TIER 3: HERO CONVERSION MAGNET ($49 LIFETIME) -->
+        <div class="price-card featured" id="pricing-founder">
+          <div class="ribbon" data-i18n="p2Ribbon">★ ECONOMIZE 78% • MAIS VENDIDO</div>
+          <div>
+            <span class="tag gold">LOTE FUNDADOR (100 VAGAS)</span>
+            <h3 style="margin-top:10px;" data-i18n="p2Title">Founder Pro Vitalício</h3>
+            <span class="strike-anchor">De US$ 228/ano por apenas:</span>
+            <div class="price-tag">US$ 49 <span>/ pagamento único</span></div>
+            <div class="price-note" data-i18n="p2Note">Pague 1 vez • Use no PC e Android sem mensalidade</div>
+            <ul class="price-list">
+              <li data-i18n="p2_1"><strong>Acesso Vitalício v1.x (Zero Mensalidade)</strong></li>
+              <li data-i18n="p2_2"><strong>1 Chave = Chrome PC + App Android</strong></li>
+              <li data-i18n="p2_3">Cruzamento Fala da Reunião × Minuta Escrita</li>
+              <li data-i18n="p2_4">Síntese Executiva IA + Ata Blindada (.md)</li>
+              <li data-i18n="p2_5">Ativação em até 3 aparelhos pessoais</li>
+            </ul>
+          </div>
+          <a href="mailto:fjsfernandes7@gmail.com?subject=Licenca%20LexVigil%20Founder%20Vitalicio%20(US$%2049)" class="btn-primary" id="btnCheckoutFounder" data-i18n="p2Btn">Garantir Vitalício — US$ 49 ↗</a>
+        </div>
+
+        <!-- TIER 4: OFFICE / FIRM PACK ($129 FOR 5 KEYS = $25.80/SEAT) -->
         <div class="price-card" id="pricing-team">
           <div>
-            <span class="tag" style="background:rgba(16,185,129,0.15);color:var(--emerald);">ESCRITÓRIOS &amp; EQUIPES</span>
-            <h3 style="margin-top:8px;">Team Pack (5 Chaves)</h3>
-            <div class="price-tag">US$ 99 <span>/ pacote 5 seats</span></div>
+            <span class="tag emerald">ESCRITÓRIOS &amp; BANCAS</span>
+            <h3 style="margin-top:10px;">Office Pack (5 Chaves)</h3>
+            <span class="strike-anchor">De US$ 245 (5× US$ 49)</span>
+            <div class="price-tag">US$ 129 <span>/ pacote único</span></div>
+            <div class="price-note" data-i18n="p3Note">Sai apenas US$ 25,80 por advogado!</div>
             <ul class="price-list">
-              <li>5 Chaves Pro Independentes para Sócios/Equipe</li>
-              <li>Todas as 5 Lentes (Civil Law BR/EU, Contencioso, M&amp;A, SaaS, LGPD)</li>
-              <li>100% BYOK Local-First para Compliance de Escritórios</li>
-              <li>Suporte Prioritário e Atualizações v1.x</li>
+              <li data-i18n="p3_1"><strong>5 Chaves Pro Vitalícias Independentes</strong></li>
+              <li data-i18n="p3_2">Cada advogado ativa PC + Celular (15 telas)</li>
+              <li data-i18n="p3_3">5 Lentes (Civil Law BR/EU, M&amp;A, Contencioso, SaaS, LGPD)</li>
+              <li data-i18n="p3_4">Compliance 100% BYOK para Bancas Jurídicas</li>
             </ul>
           </div>
-          <a href="mailto:fjsfernandes7@gmail.com?subject=Licenca%20LexVigil%20Team%20Pack%205%20Chaves%20(US$%2099)" class="btn-outline" id="btnCheckoutTeam">Adquirir Team Pack — US$ 99 ↗</a>
+          <a href="mailto:fjsfernandes7@gmail.com?subject=Licenca%20LexVigil%20Office%20Pack%205%20Chaves%20(US$%20129)" class="btn-outline" id="btnCheckoutTeam" data-i18n="p3Btn">Equipar Escritório — US$ 129 ↗</a>
         </div>
       </div>
     </section>
@@ -299,8 +345,9 @@
   <footer>
     <div class="container">
       <div class="footer-links">
-        <a href="privacy.html">Política de Privacidade (Privacy Policy)</a>
+        <a href="privacy.html">Política de Privacidade (Chrome &amp; Google Play)</a>
         <a href="sandbox-contract.html">Contrato Sandbox para Teste</a>
+        <a href="https://play.google.com/store/apps/details?id=com.lexvigil.app" target="_blank">Google Play Store (Android)</a>
         <a href="mailto:fjsfernandes7@gmail.com">Suporte Comercial</a>
       </div>
       <p>© 2026 LexVigil — Tactical Legal &amp; Deal Co-Pilot. Ferramenta analítica de apoio tático por IA; não substitui consultoria jurídica formal.</p>
@@ -310,46 +357,49 @@
   <script>
     const COPY = {
       pt: {
-        navFeatures: 'Recursos', navPricing: 'Planos', navPrivacy: 'Privacidade BYOK',
-        eyebrow: 'Extensão Chrome • 100% Local-First BYOK',
-        heroTitle: 'Capture Contradições Ao Vivo e Gere <span class="gold-span">Redlines Cirúrgicos</span> em 1 Clique.',
-        heroSub: 'O co-piloto tático no Painel Lateral do Chrome para advogados, departamentos jurídicos, M&A e executivos B2B. Cruza o que a outra parte fala na reunião com o contrato escrito — sem mutar seu áudio e sem servidores intermediários.',
-        ctaPrimary: 'Começar Grátis / Ver Licenças Pro', ctaSandbox: 'Abrir Contrato de Teste ↗',
-        trust1: '🛡 Zero Servidor Intermediário (Chave Gemini Própria)', trust2: '⚡ 5 Lentes Jurídicas (incl. Civil Law BR/EU)',
-        featHeading: 'Dois Motores Adversariais no Mesmo Painel',
-        featSub: 'Projetado para audiências judiciais, calls de M&A em inglês/português e revisão expressa de minutas complexas.',
-        f1Title: 'Escuta Adversária + Legenda Bilíngue', f1Desc: 'Funciona no Google Meet, Zoom Web, Teams e audiências no YouTube sem mutar seus alto-falantes. Detecta contradições cronológicas e entrega a pergunta cirúrgica a cada 10 segundos.',
-        f2Title: 'Scanner Redline em 1 Clique', f2Desc: 'Audite contratos abertos na aba ou textos colados de PDFs/Word. Receba Score de Risco (0–100), fundamentação sob Civil Law BR/EU ou SaaS B2B e cláusula substitutiva pronta para copiar.',
-        f3Title: 'Arquitetura Blindada Zero-Servidor', f3Desc: 'Sigilo profissional preservado: seus áudios e contratos vão direto do seu Chrome para a API oficial do Google Gemini com sua própria chave (BYOK). Nenhum dado passa por servidores nossos.',
-        priceHeading: 'Licenciamento Simples e Transparente', priceSub: 'Zero mensalidade oculta de infraestrutura IA: conecte sua chave gratuita ou corporativa do Google AI Studio.'
+        navFeatures: 'Recursos', navPricing: 'Planos & Licenças', navPrivacy: 'Privacidade BYOK',
+        eyebrow: '1 Chave = Extensão Chrome PC + App Android • 100% BYOK',
+        heroTitle: 'Capture Contradições Ao Vivo e Gere <span class="gold-span">Redlines Cirúrgicos</span> no PC e no Celular.',
+        heroSub: 'O co-piloto tático para advogados, departamentos jurídicos, M&A e executivos B2B. Monitore calls no Chrome ou reuniões presenciais no Android, fotografe contratos de papel e gere cláusulas substitutivas na hora — com zero servidores intermediários.',
+        ctaPrimary: 'Garantir Licença Fundador (US$ 49)', ctaSandbox: 'Testar Contrato Sandbox ↗',
+        trust1: '🛡 Zero Servidor Intermediário (Chave Gemini Própria)', trust2: '📱 Inclui Extensão Chrome + App Android (Google Play)',
+        featHeading: 'Blindagem Completa: Na Tela do Computador e na Mesa de Audiência',
+        featSub: 'Uma única licença ativa seu Cockpit Lateral no Google Chrome e seu App Nativo no Android.',
+        priceHeading: 'Escolha Seu Plano Multiplataforma (Chrome + Android)',
+        priceSub: 'Zero mensalidade oculta de infraestrutura IA: conecte sua chave gratuita ou corporativa do Google AI Studio e destrave PC + Celular com a mesma chave.',
+        p2Ribbon: '★ ECONOMIZE 78% • MAIS VENDIDO', p2Title: 'Founder Pro Vitalício',
+        p2Note: 'Pague 1 vez • Use no PC e Android sem mensalidade', p2Btn: 'Garantir Vitalício — US$ 49 ↗',
+        p1Btn: 'Assinar US$ 19/mês ↗', p3Note: 'Sai apenas US$ 25,80 por advogado!', p3Btn: 'Equipar Escritório — US$ 129 ↗'
       },
       en: {
         navFeatures: 'Features', navPricing: 'Pricing', navPrivacy: 'BYOK Privacy',
-        eyebrow: 'Chrome Extension • 100% Local-First BYOK',
-        heroTitle: 'Catch Live Call Contradictions & Generate <span class="gold-span">Surgical Redlines</span> in 1 Click.',
-        heroSub: 'The Side Panel tactical co-pilot for commercial lawyers, in-house counsel, M&A dealmakers, and founders. Cross-checks spoken call promises against written contracts — without muting tab audio or routing data through intermediary servers.',
-        ctaPrimary: 'Start Free / View Pro Licenses', ctaSandbox: 'Open Test Contract Sandbox ↗',
-        trust1: '🛡 Zero Intermediary Servers (Bring Your Own Gemini Key)', trust2: '⚡ 5 Legal Lenses (SaaS, M&A, Litigation, Civil Law, Privacy)',
-        featHeading: 'Two Adversarial Engines in One Tactical Cockpit',
-        featSub: 'Engineered for high-stakes negotiations, bilingual hearings, and rapid contract redlining.',
-        f1Title: 'Live Contradiction Radar + Bilingual Captions', f1Desc: 'Works on Google Meet, Zoom Web, Microsoft Teams, and recorded hearings without muting your speakers. Surfaces contradictions and surgical follow-up questions every 10 seconds.',
-        f2Title: '1-Click Tab Contract Redline Auditor', f2Desc: 'Scan open web agreements or paste PDF/Word clauses. Get an instant 0–100 Risk Score, exposure breakdown, and formal replacement Redline wording ready to copy.',
-        f3Title: 'Zero-Server BYOK Confidentiality', f3Desc: 'Client confidentiality intact: audio segments and contracts travel directly from your Chrome browser to Google Gemini via HTTPS using your own API key.',
-        priceHeading: 'Transparent Commercial Licensing', priceSub: 'Zero recurring AI markup: connect your own free or enterprise Google AI Studio key.'
+        eyebrow: '1 License Key = Chrome Desktop + Android App • 100% BYOK',
+        heroTitle: 'Catch Live Contradictions & Generate <span class="gold-span">Surgical Redlines</span> on Desktop & Mobile.',
+        heroSub: 'The tactical co-pilot for commercial attorneys, in-house counsel, M&A dealmakers, and founders. Monitor Zoom/Meet calls in Chrome or in-person hearings on Android, snap printed contracts, and copy formal Redlines in seconds — zero intermediary servers.',
+        ctaPrimary: 'Claim Founder Lifetime Deal (US$ 49)', ctaSandbox: 'Open Test Contract Sandbox ↗',
+        trust1: '🛡 Zero Intermediary Servers (Bring Your Own Gemini Key)', trust2: '📱 Unlocks Chrome Extension + Android App',
+        featHeading: 'Total Deal & Courtroom Coverage: Desktop Browser + Mobile Table',
+        featSub: 'One multi-platform license unlocks both your Chrome Side Panel Cockpit and native Android app.',
+        priceHeading: 'Multi-Platform Commercial Licensing (Chrome + Android)',
+        priceSub: 'Zero AI markup: connect your own Google AI Studio key and unlock Desktop + Android with one license.',
+        p2Ribbon: '★ SAVE 78% • MOST POPULAR', p2Title: 'Founder Pro Lifetime',
+        p2Note: 'Pay once • Own Desktop + Android with zero monthly fee', p2Btn: 'Get Founder Lifetime — US$ 49 ↗',
+        p1Btn: 'Subscribe US$ 19/mo ↗', p3Note: 'Only US$ 25.80 per attorney!', p3Btn: 'Get Firm Pack (5 Keys) — US$ 129 ↗'
       },
       es: {
         navFeatures: 'Funciones', navPricing: 'Planes', navPrivacy: 'Privacidad BYOK',
-        eyebrow: 'Extensión Chrome • 100% Local-First BYOK',
-        heroTitle: 'Detecte Contradicciones en Vivo y Genere <span class="gold-span">Redlines Quirúrgicos</span> en 1 Clic.',
-        heroSub: 'El copiloto táctico en el Panel Lateral de Chrome para abogados, asesores legales, M&A y ejecutivos B2B. Cruza promesas verbales en reuniones contra el contrato escrito sin servidores intermediarios.',
-        ctaPrimary: 'Empezar Gratis / Licencias Pro', ctaSandbox: 'Abrir Contrato de Prueba ↗',
-        trust1: '🛡 Cero Servidores Intermediarios (Clave Gemini Propia)', trust2: '⚡ 5 Lentes Legales (incl. Civil Law BR/EU)',
-        featHeading: 'Dos Motores Adversariales en un Mismo Panel',
-        featSub: 'Diseñado para audiencias judiciales, llamadas internacionales y auditoría rápida de contratos.',
-        f1Title: 'Escucha Adversarial + Subtítulo Bilingüe', f1Desc: 'Funciona en Google Meet, Zoom Web, Teams y YouTube sin silenciar sus altavoces. Detecta contradicciones y sugiere preguntas quirúrgicas cada 10 segundos.',
-        f2Title: 'Auditoría Redline en 1 Clic', f2Desc: 'Audite contratos abiertos en su pestaña o texto pegado. Obtenga Puntaje de Riesgo (0–100) y cláusulas sustitutivas listas para copiar.',
-        f3Title: 'Privacidad Blindada Cero-Servidor', f3Desc: 'Sus audios y contratos viajan directamente desde Chrome hacia Google Gemini vía HTTPS con su propia clave API.',
-        priceHeading: 'Licenciamiento Simple y Transparente', priceSub: 'Sin costos ocultos de servidor: conecte su clave de Google AI Studio.'
+        eyebrow: '1 Clave = Extensión Chrome PC + App Android • 100% BYOK',
+        heroTitle: 'Detecte Contradicciones en Vivo y Genere <span class="gold-span">Redlines Quirúrgicos</span> en PC y Móvil.',
+        heroSub: 'El copiloto táctico para abogados, asesores legales, M&A y ejecutivos B2B. Monitoree reuniones en Chrome o audiencias presenciales en Android, fotografíe contratos impresos y obtenga Redlines al instante sin servidores intermediarios.',
+        ctaPrimary: 'Obtener Licencia Vitalicia (US$ 49)', ctaSandbox: 'Abrir Contrato de Prueba ↗',
+        trust1: '🛡 Cero Servidores Intermediarios (Clave Gemini Propia)', trust2: '📱 Incluye Extensión Chrome + App Android',
+        featHeading: 'Cobertura Total: Navegador de Escritorio y Mesa de Audiencia',
+        featSub: 'Una sola licencia desbloquea su Panel Lateral en Chrome y la App Nativa en Android.',
+        priceHeading: 'Planes Multiplataforma (Chrome + Android)',
+        priceSub: 'Sin costos ocultos de servidor: conecte su propia clave de Google AI Studio.',
+        p2Ribbon: '★ AHORRE 78% • MÁS ELEGIDO', p2Title: 'Founder Pro Vitalicio',
+        p2Note: 'Pago único • Use en PC y Android sin mensualidad', p2Btn: 'Obtener Vitalicio — US$ 49 ↗',
+        p1Btn: 'Suscribirse US$ 19/mes ↗', p3Note: '¡Solo US$ 25.80 por abogado!', p3Btn: 'Equipar Despacho (5 Claves) — US$ 129 ↗'
       }
     };
     document.querySelectorAll('.lang-group button').forEach((btn) => {
