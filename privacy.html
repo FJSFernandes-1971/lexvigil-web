@@ -31,14 +31,21 @@
 </head>
 <body>
   <div class="wrap">
-    <span class="badge">Chrome Web Store User Data Policy — Limited Use Compliant</span>
+    <span class="badge">Google Play Store &amp; Chrome Web Store — Official Privacy Policy</span>
     <h1>Privacy Policy / Política de Privacidade — LexVigil</h1>
-    <p><strong>Effective Date / Vigência:</strong> December 30, 2026 &nbsp;|&nbsp; <a href="index.html">← Back to LexVigil Homepage</a></p>
+    <p><strong>Applies to / Aplicável a:</strong> LexVigil Chrome Extension &amp; LexVigil Android App (<code>com.lexvigil.app</code>)<br>
+    <strong>Effective Date / Vigência:</strong> December 30, 2026 &nbsp;|&nbsp; <a href="index.html">← Back to LexVigil Homepage</a></p>
 
-    <h2>🇺🇸 ENGLISH — PRIVACY POLICY</h2>
+    <h2>🇺🇸 ENGLISH — PRIVACY POLICY (ANDROID &amp; CHROME)</h2>
 
     <h3>1. Local-First, Zero-Server Architecture (BYOK)</h3>
-    <p><strong>LexVigil — Legal &amp; Contract AI Co-Pilot</strong> is built on a 100% Local-First, Bring-Your-Own-Key (BYOK) architecture. <strong>We do not operate any intermediary backend servers, cloud databases, or logging infrastructure</strong> that collect, store, read, or retain your audio streams, transcripts, contracts, legal notes, browsing history, or API keys.</p>
+    <p><strong>LexVigil — Legal &amp; Contract AI Co-Pilot</strong> (both the Chrome Extension and the Android mobile application <code>com.lexvigil.app</code>) is built on a 100% Local-First, Bring-Your-Own-Key (BYOK) architecture. <strong>We do not operate any intermediary backend servers, cloud databases, or logging infrastructure</strong> that collect, store, read, or retain your microphone recordings, tab audio, transcripts, camera contract photos, PDFs, legal notes, or API keys.</p>
+
+    <h3>1.1 Android App Permissions (<code>com.lexvigil.app</code>)</h3>
+    <ul>
+      <li><strong>Microphone (<code>android.permission.RECORD_AUDIO</code>):</strong> Requested strictly at runtime when you explicitly tap <em>Live Mic Radar / Escuta Presencial</em> to analyze in-person meetings or hearings. Silent intervals are discarded locally on-device by Voice Activity Detection (VAD); voiced segments are sent directly from your device via HTTPS to Google's official Gemini API using your own BYOK API key and deleted immediately from temporary app cache after transmission.</li>
+      <li><strong>Camera &amp; Document Picker:</strong> Invoked strictly when you tap <em>Snap Contract</em> or <em>PDF / Image</em> via Android's system camera/document intents to audit printed contracts or PDFs with Gemini Vision. No background camera or storage access ever occurs.</li>
+    </ul>
 
     <h3>2. Data Stored Locally on Your Device</h3>
     <p>All operational settings remain exclusively inside your local Chrome browser storage (<code>chrome.storage.local</code> and <code>chrome.storage.session</code>):</p>
